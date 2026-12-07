@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leeds Hybrid Centre | Hybrid &amp; EV Repair</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#030a12;--mint:#7ff5c8;--mint2:#3fd9a4;--txt:#eaf6f2;--mut:#8fa8a2;--glass:rgba(255,255,255,.06);--line:rgba(127,245,200,.22);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:auto;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--txt);font-family:"Montserrat","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s}
+#loader b{letter-spacing:.4em;font-size:.8rem;color:var(--mint)}
+#bar{width:min(260px,60vw);height:2px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(#030a12cc,transparent)}
+nav .logo{font-weight:800;letter-spacing:.18em;font-size:.8rem}nav .logo span{color:var(--mint)}
+.call{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;background:var(--mint);color:#031a12;font-weight:800;letter-spacing:.06em;font-size:.85rem;box-shadow:0 0 30px rgba(127,245,200,.45);transition:transform .25s,box-shadow .25s}
+.call:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 50px rgba(127,245,200,.7)}
+.call svg{width:16px;height:16px;fill:currentColor}
+section{position:relative}
+.hero{height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+.eyebrow{letter-spacing:.5em;font-size:clamp(.65rem,1.4vw,.85rem);color:var(--mint);font-weight:600;margin-bottom:22px}
+h1{font-size:clamp(2.6rem,10.5vw,9rem);line-height:.92;font-weight:900;letter-spacing:.02em;text-transform:uppercase}
+h1 span{display:block;overflow:hidden}h1 span i{display:block;font-style:normal;transform:translateY(110%)}
+h1 .g{background:linear-gradient(90deg,#fff,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:26px;letter-spacing:.35em;color:var(--mut);font-size:clamp(.65rem,1.5vw,.9rem)}
+.scrollhint{position:absolute;bottom:max(28px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.65rem;letter-spacing:.4em;color:var(--mut)}
+.scrollhint i{width:1px;height:46px;background:linear-gradient(var(--mint),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.seq{height:750vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;width:100vw;overflow:hidden}
+#cv{width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,#030a12 100%);pointer-events:none}
+.co{position:absolute;left:clamp(20px,6vw,90px);bottom:18vh;max-width:min(440px,84vw);opacity:0;transform:translateY(30px);pointer-events:none}
+.co:nth-of-type(2){left:auto;right:clamp(20px,6vw,90px);text-align:right}
+.co small{color:var(--mint);letter-spacing:.4em;font-size:.7rem;font-weight:700}
+.co h3{font-size:clamp(1.5rem,4vw,3rem);font-weight:800;line-height:1.05;margin:10px 0}
+.co p{color:var(--mut);line-height:1.6;font-size:clamp(.85rem,1.4vw,1rem)}
+.prog{position:absolute;right:18px;top:50%;width:2px;height:120px;background:var(--line);transform:translateY(-50%)}.prog i{display:block;width:100%;height:0;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.pad{padding:clamp(80px,14vh,170px) clamp(18px,6vw,90px)}
+.title{text-align:center;margin-bottom:clamp(40px,8vh,80px)}
+.title small{color:var(--mint);letter-spacing:.5em;font-size:.72rem;font-weight:700}
+.title h2{font-size:clamp(2rem,6vw,4.6rem);font-weight:900;text-transform:uppercase;margin-top:14px;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:1200px;margin:0 auto}
+.card{position:relative;padding:34px 28px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(127,245,200,.18),transparent 40%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-8px);border-color:var(--mint)}.card:hover::before{opacity:1}
+.card svg{width:54px;height:54px;stroke:var(--mint);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px;filter:drop-shadow(0 0 8px rgba(127,245,200,.6))}
+.card h3{font-size:1.15rem;margin-bottom:10px;position:relative}.card p{color:var(--mut);line-height:1.6;font-size:.92rem;position:relative}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font-size:clamp(1.4rem,4vw,3rem);font-weight:900;letter-spacing:.1em;color:transparent;-webkit-text-stroke:1px var(--mint)}
+.marq span{margin:0 28px}@keyframes mq{to{transform:translateX(-50%)}}
+.h{overflow:hidden}.hw{display:flex;gap:40px;padding:0 6vw;width:max-content;align-items:center;height:100vh;height:100svh}
+.car{width:min(78vw,820px);flex:none;position:relative;text-align:center}
+.car .aura{position:absolute;left:50%;top:48%;width:90%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:blur(60px);opacity:.55;animation:pu 4s ease-in-out infinite}
+@keyframes pu{50%{opacity:.9;transform:translate(-50%,-50%) scale(1.15)}}
+.car svg{width:100%;position:relative;overflow:visible;filter:drop-shadow(0 20px 30px #000)}
+.car .fl{position:absolute;left:8%;right:8%;bottom:6%;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);box-shadow:0 0 30px var(--c)}
+.car h3{position:relative;margin-top:26px;font-size:clamp(1.1rem,2.4vw,1.8rem);letter-spacing:.2em;font-weight:800}.car p{position:relative;color:var(--mut);margin-top:6px;font-size:.9rem}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;max-width:1200px;margin:0 auto}
+.part{text-align:center;padding:30px 20px;border-radius:22px;background:linear-gradient(160deg,rgba(127,245,200,.08),transparent);border:1px solid var(--line)}
+.part svg{width:100%;max-width:150px;height:110px;stroke:var(--mint);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(127,245,200,.5))}
+.part h4{margin-top:14px;letter-spacing:.15em;font-size:.85rem}
+.xr{height:560vh}.xk{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 3vw;overflow:hidden}#xs svg{width:100%;max-height:58vh;display:block;overflow:visible}#xs g[id^=xp]{transition:opacity .5s}.xc{text-align:center;margin:3vh auto 0;max-width:640px;min-height:140px;opacity:0;transition:opacity .5s}.xc small{color:var(--mint);letter-spacing:.4em;font-size:.72rem;font-weight:700}.xc h3{font-size:clamp(1.4rem,4vw,2.6rem);font-weight:900;margin:8px 0}.xc p{color:var(--mut);line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(30px,8vw,120px);text-align:center}
+.stats b{display:block;font-size:clamp(2.6rem,7vw,5.5rem);font-weight:900;background:linear-gradient(#fff,var(--mint2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:var(--mut);letter-spacing:.25em;font-size:.72rem}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;max-width:1200px;margin:0 auto}
+.rv{padding:28px;border-radius:22px;background:var(--glass);border:1px dashed var(--line)}
+.st{color:#ffd166;letter-spacing:4px;font-size:1.15rem;text-shadow:0 0 12px rgba(255,209,102,.6)}
+.rv p{margin:14px 0;line-height:1.65;color:#cfe3de}.rv small{color:var(--mut);letter-spacing:.15em;font-size:.7rem}
+.neon{display:inline-block;margin-bottom:26px;padding:12px 26px;border:2px solid #4fd8ff;border-radius:14px;color:#e8fbff;letter-spacing:.35em;font-size:.8rem;font-weight:700;text-shadow:0 0 8px #4fd8ff,0 0 22px #4fd8ff;box-shadow:0 0 14px #4fd8ff,inset 0 0 14px rgba(79,216,255,.4)}
+.final{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.glass{width:min(760px,100%);text-align:center;padding:clamp(34px,6vw,70px);border-radius:32px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 80px rgba(127,245,200,.12),inset 0 1px 0 rgba(255,255,255,.25)}
+.glass h2{font-size:clamp(1.8rem,5vw,3.4rem);font-weight:900;text-transform:uppercase;line-height:1.05}
+.glass .num{display:block;margin:28px 0 8px;font-size:clamp(1.9rem,7vw,4rem);font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 0 30px rgba(127,245,200,.5)}
+.glass p{color:var(--mut);line-height:1.7}.glass .call{margin-top:26px;font-size:1rem;padding:16px 34px}
+.addr{margin-top:28px;font-size:.85rem;color:var(--mut);letter-spacing:.05em}
+footer{text-align:center;padding:30px 20px 100px;color:var(--mut);font-size:.72rem;letter-spacing:.2em}
+.fab{display:none;position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--mint);color:#031a12;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(127,245,200,.7)}
+.fab svg{width:24px;height:24px;fill:currentColor}
+@media(max-width:700px){nav .call span{display:none}nav .call{padding:12px}.fab{display:flex}.co,.co:nth-of-type(2){left:20px;right:20px;text-align:left;bottom:12vh}.prog{display:none}}
+@media(prefers-reduced-motion:reduce){.marq div,.car .aura,.scrollhint i{animation:none}}
+
+.co .sp{margin-top:18px;pointer-events:auto;cursor:pointer;background:transparent;color:var(--mint);border:1px solid var(--mint);padding:10px 18px;border-radius:99px;font:700 .7rem inherit;letter-spacing:.25em;font-family:inherit}
+.co:nth-of-type(2) .sp{margin-left:auto;display:block}.co .sp:hover{background:var(--mint);color:#031a12}
+.card{cursor:pointer}
+#snd{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:10px 16px;font:700 .68rem inherit;font-family:inherit;letter-spacing:.25em;cursor:pointer}
+#snd.on{border-color:var(--mint);color:var(--mint)}
+#md{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#md.open{display:flex}
+.mb{position:relative;width:min(560px,100%);max-height:86vh;overflow:auto;padding:36px 30px;border-radius:24px;background:#071820ee;border:1px solid var(--mint);box-shadow:0 0 60px rgba(127,245,200,.25);animation:mi .35s ease-out}
+@keyframes mi{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.mb small{color:var(--mint);letter-spacing:.4em;font-size:.7rem;font-weight:700}.mb h3{font-size:1.8rem;margin:10px 0 18px}
+.mb .it{padding:14px 0;border-top:1px solid var(--line)}.mb .it b{display:block;margin-bottom:4px}.mb .it span{color:var(--mut);font-size:.92rem;line-height:1.55}
+.mb .call{margin-top:22px}.mb .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--txt);font-size:1.8rem;cursor:pointer}
+@media(max-width:799px){.hw{gap:24px;padding:0 5vw}.hw>div:first-child{width:78vw!important}.car{width:88vw}}
+.hw{padding-right:12vw}
+.car img.ph{display:none;position:relative;width:100%;height:auto;filter:drop-shadow(0 20px 30px #000)}
+.co{left:clamp(20px,6vw,90px);right:auto;text-align:left}.co:nth-of-type(even){left:auto;right:clamp(20px,6vw,90px);text-align:right}.co:nth-of-type(even) .sp{margin-left:auto;display:block}
+.hud{position:absolute;left:0;top:0;pointer-events:none;opacity:0;z-index:3}.hud i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border:1.5px solid var(--mint);border-radius:50%;box-shadow:0 0 14px var(--mint);animation:hp 1.4s infinite}
+@keyframes hp{50%{transform:scale(1.7);opacity:.3}}
+.hud::before{content:"";position:absolute;left:6px;top:-5px;width:68px;height:1.5px;background:var(--mint);transform-origin:left;transform:rotate(-55deg)}
+.hud span{position:absolute;left:44px;top:-70px;white-space:nowrap;padding:8px 12px;border:1px solid var(--line);background:rgba(3,10,18,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--mint);font:700 .66rem inherit;font-family:inherit;letter-spacing:.22em}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<button id="snd" type="button" aria-pressed="false">SOUND OFF</button>
+<div id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mb"><button class="x" type="button" aria-label="Close">&times;</button><small id="mk"></small><h3 id="mt"></h3><div id="mbd"></div><a class="call" href="tel:+447930275399">CALL TO BOOK</a></div></div>
+<div id="loader"><b>LOADING</b><div id="bar"><i></i></div></div>
+<nav><a class="logo" href="#top">LEEDS <span>HYBRID</span> CENTRE</a>
+<a class="call" href="tel:+447930275399" aria-label="Call 07930 275 399"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg><span>07930 275 399</span></a></nav>
+<a class="fab" href="tel:+447930275399" aria-label="Call now"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg></a>
+
+<section class="hero" id="top">
+<div class="eyebrow">HYBRID &amp; EV REPAIR · LEEDS</div>
+<h1><span><i>Leeds</i></span><span><i class="g">Hybrid</i></span><span><i>Centre</i></span></h1>
+<div class="sub">THE FUTURE OF YOUR DRIVE, REPAIRED</div>
+<div class="scrollhint">SCROLL TO EXPLORE<i></i></div>
+</section>
+
+<section class="seq" id="seq"><div class="stick">
+<canvas id="cv"></canvas><div class="vig"></div>
+<div class="co" data-at="0.08"><small>01 — HYBRID BATTERY</small><h3>Hybrid batteries, brought back.</h3><p>Diagnosis, reconditioning and cell replacement for all major hybrid makes.</p></div>
+<div class="co" data-at="0.25"><small>02 — EV BATTERY</small><h3>EV packs, tested properly.</h3><p>Pack health testing and repair to restore range and charging performance.</p></div>
+<div class="co" data-at="0.42"><small>03 — ABS SYSTEMS</small><h3>Brake electronics, sorted.</h3><p>Module repair, sensor diagnosis and brake system electronics.</p></div>
+<div class="co" data-at="0.58"><small>04 — ALL ELECTRICAL</small><h3>Every wire traced.</h3><p>From wiring faults to control modules, we trace and fix it properly.</p></div>
+<div class="co" data-at="0.75"><small>05 — FULL DIAGNOSTICS</small><h3>Find the real fault.</h3><p>Deep-level scanning that finds the real fault the first time.</p></div>
+<div class="co" data-at="0.92"><small>06 — BATTERY HEALTH REPORTS</small><h3>Know what is inside.</h3><p>A clear, documented report on the true condition of your battery.</p></div>
+<div class="prog"><i id="pg"></i></div>
+</div></section>
+
+<div class="marq"><div id="mq"></div></div>
+
+<section class="pad" id="services">
+<div class="title"><small>WHAT WE DO</small><h2>Precision engineering<br>for electrified cars</h2></div>
+<div class="grid" id="sv"></div>
+</section>
+
+<section class="h" id="hs">
+<div class="hw" id="hw"></div>
+</section>
+
+<section class="pad">
+<div class="title"><div class="neon">HYBRID &amp; EV REPAIR</div><br><small>COMPONENTS</small><h2>Under the skin</h2></div>
+<div class="parts" id="pt"></div>
+</section>
+
+<section class="pad"><div class="stats">
+<div><b data-n="6">0</b><span>CORE SERVICES</span></div>
+<div><b data-n="2">0</b><span>HYBRID &amp; EV</span></div>
+<div><b data-n="1">0</b><span>CALL TO BOOK</span></div>
+</div></section>
+
+<section class="pad">
+<div class="title"><small>CUSTOMER REVIEWS</small><h2>What customers say</h2></div>
+<div class="rev" id="rv"></div>
+
+</section>
+
+<section class="final pad">
+<div class="glass" id="gl">
+<small style="color:var(--mint);letter-spacing:.5em;font-size:.7rem;font-weight:700">GET IN TOUCH</small>
+<h2 style="margin-top:14px">Book your hybrid &amp; EV repair</h2>
+<a class="num" href="tel:+447930275399">07930 275 399</a>
+<p>Tap to call us directly. Battery faults, warning lights, ABS or electrical, we will get you moving again.</p>
+<a class="call" href="tel:+447930275399">CALL NOW</a>
+<div class="addr">Unit 2 Rydall Place, Shafton Lane,<br>Holbeck, Leeds LS11 9LB<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Unit+2+Rydall+Place+Shafton+Lane+Holbeck+Leeds+LS11+9LB" target="_blank" rel="noopener" style="color:var(--mint);letter-spacing:.2em;font-size:.72rem;font-weight:700;display:inline-block;margin-top:12px">GET DIRECTIONS →</a></div>
+</div></section>
+<footer>© LEEDS HYBRID CENTRE · HYBRID &amp; EV REPAIR</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+(function(){
+gsap.registerPlugin(ScrollTrigger);
+var MINT="127,245,200";
+/* ---------- Image sequence placeholder (set enabled:true when you have frames) ---------- */
+var FRAMES={enabled:false,count:120,src:function(i){return "frames/frame_"+String(i).padStart(4,"0")+".jpg";}};
+var imgs=[];
+function preload(done){
+  var bar=document.querySelector("#bar i");
+  if(!FRAMES.enabled){var t={v:0};gsap.to(t,{v:1,duration:1,onUpdate:function(){bar.style.width=t.v*100+"%"},onComplete:done});return;}
+  var n=0;for(var i=1;i<=FRAMES.count;i++){(function(i){var im=new Image();im.onload=im.onerror=function(){n++;bar.style.width=n/FRAMES.count*100+"%";if(n===FRAMES.count)done();};im.src=FRAMES.src(i);imgs[i-1]=im;})(i);}
+}
+/* ---------- Data ---------- */
+var SV=[["Hybrid Battery","Diagnosis, reconditioning and cell replacement for all major hybrid makes.","M7 6h10v15H7zM10 3h4v3h-4zM12 9l-2 4h4l-2 4"],
+["EV Battery","Pack health testing and repair to restore range and charging performance.","M7 6h10v15H7zM10 3h4v3h-4zM9 17c0-4 3-7 7-8-1 4-3 7-7 8z"],
+["ABS Systems","Module repair, sensor diagnosis and brake system electronics.","M6 6h12v12H6zM9 9h6v6H9zM3 9h3M3 15h3M18 9h3M18 15h3M9 3v3M15 3v3M9 18v3M15 18v3"],
+["All Electrical","From wiring faults to control modules, we trace and fix it properly.","M9 3v5M15 3v5M6 8h12v4a6 6 0 01-12 0zM12 18v3"],
+["Full Diagnostics","Deep-level scanning that finds the real fault the first time.","M3 5h18v11H3zM1 19h22M6 11h3l2-3 3 5 2-2h2"],
+["Battery Health Reports","A clear, documented report on the true condition of your battery.","M7 3h8l4 4v14H7zM15 3v4h4M10 14h6M13 11v6"]];
+function wh(x,r,i){var s='<circle cx="'+x+'" cy="104" r="'+(r+5)+'" fill="#04070a"/><circle cx="'+x+'" cy="104" r="'+r+'" fill="#0a0d11" stroke="#1d242b" stroke-width="2"/><circle cx="'+x+'" cy="104" r="'+(r-5)+'" fill="url(#rm'+i+')"/><circle cx="'+x+'" cy="104" r="'+(r-12)+'" fill="#0d1217"/><g stroke="#aab5bb" stroke-width="2.4">';[0,72,144,216,288].forEach(function(a){s+='<line x1="'+x+'" y1="104" x2="'+x+'" y2="'+(104-(r-6))+'" transform="rotate('+a+' '+x+' 104)"/>';});return s+'</g>';}
+function car(i,col,body,glass,doors,r){return '<svg viewBox="0 0 400 140"><defs><linearGradient id="b'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col[0]+'"/><stop offset=".6" stop-color="'+col[1]+'"/><stop offset="1" stop-color="#05080c"/></linearGradient><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd6ff" stop-opacity=".6"/><stop offset="1" stop-color="#0a1620"/></linearGradient><radialGradient id="rm'+i+'"><stop offset="0" stop-color="#eef3f5"/><stop offset="1" stop-color="#69767e"/></radialGradient></defs><ellipse cx="200" cy="126" rx="188" ry="7" fill="#000" opacity=".65"/><path d="'+body+'" fill="url(#b'+i+')" stroke="rgba(255,255,255,.4)" stroke-width=".8"/><path d="'+glass+'" fill="url(#g'+i+')" stroke="rgba(255,255,255,.3)" stroke-width=".6"/><path d="'+doors+'" stroke="rgba(0,0,0,.5)" fill="none" stroke-width="1"/><path d="M378 86L388 91V96L374 94Z" fill="#fff"/><path d="M12 88L22 87V93L12 94Z" fill="#ff2d3d"/><path d="M24 99H376" stroke="rgba(255,255,255,.25)" stroke-width="1"/>'+wh(92,r,i)+wh(308,r,i)+'</svg>';}
+var CARS=[["ELECTRIC SALOON","Fastback EV · battery health checks and repair","#7ff5c8",car(1,["#f4f7f9","#9aa7ae"],"M12 108V92C14 84 30 80 60 78C90 72 120 50 160 41C190 36 225 35 250 40C275 48 300 64 332 70C362 74 384 82 388 96V108Z","M104 67C128 52 150 46 172 44L226 43C240 44 252 48 262 52L292 67Z","M172 46L170 102M250 42L250 102",21)],
+["HYBRID HATCHBACK","Full hybrid · hybrid battery and diagnostics","#5aa9ff",car(2,["#6a97e0","#17335f"],"M14 108V90C16 82 28 78 44 74C70 52 100 40 150 38C200 36 240 38 262 46C284 54 300 66 330 70C362 73 384 80 388 94V108Z","M80 67C100 52 124 46 156 44L228 44C246 46 258 52 270 58L296 68Z","M150 44L148 102M232 44L232 102",20)],
+["ELECTRIC SUV","Long-range EV · ABS and electrical systems","#c08bff",car(3,["#6b737b","#1d2227"],"M12 110V84C14 72 26 66 44 62L70 44C100 34 200 30 250 34C275 38 292 56 316 66C350 70 380 76 388 92V110Z","M78 62L96 45C130 41 210 39 244 41C262 45 276 55 296 64Z","M150 42L148 102M236 40L236 102",23)]];
+var PARTS=[["Battery Pack","M10 40h100v45H10zM22 28h14v12H22zM84 28h14v12H84zM25 50v25M45 50v25M65 50v25M85 50v25"],
+["Motor","M20 60a40 40 0 1 0 80 0a40 40 0 1 0 -80 0M42 60a18 18 0 1 0 36 0a18 18 0 1 0 -36 0M57 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M85.0 60.0L94.0 60.0M77.7 77.7L84.0 84.0M60.0 85.0L60.0 94.0M42.3 77.7L36.0 84.0M35.0 60.0L26.0 60.0M42.3 42.3L36.0 36.0M60.0 35.0L60.0 26.0M77.7 42.3L84.0 36.0M100 60h14M6 60h14M44 20V10h32v10"],
+["Control Module","M25 25h70v70H25zM42 42h36v36H42zM10 40h15M10 60h15M10 80h15M95 40h15M95 60h15M95 80h15"],
+["Charge Port","M30 30h60v40a30 30 0 01-60 0zM48 10v20M72 10v20M60 50v25M50 62h20"]];
+var REVIEWS=[["Paste a real 5-star Google review here.","CUSTOMER NAME"],["Paste a real 5-star Google review here.","CUSTOMER NAME"],["Paste a real 5-star Google review here.","CUSTOMER NAME"],["Paste a real 5-star Google review here.","CUSTOMER NAME"],["Paste a real 5-star Google review here.","CUSTOMER NAME"]];
+var H=function(id,s){document.getElementById(id).innerHTML=s;};
+var BODY='M62 160C58 140 66 128 100 122C150 112 190 78 262 68C322 62 372 70 410 96C450 102 510 110 538 128C552 138 552 152 548 160Z',WIN='M208 100C234 82 262 76 292 75L352 78C376 82 394 92 408 100Z',TOP='M100 122C150 112 190 78 262 68C322 62 372 70 410 96C450 102 510 110 538 128';
+function whl(x,c,k){var s=`<circle cx='${x}' cy='152' r='45' fill='#02070b'/><circle cx='${x}' cy='152' r='37' fill='#05090d' stroke='${c}' stroke-width='${k?3.5:1.6}'/><circle cx='${x}' cy='152' r='26' fill='none' stroke='${c}' stroke-opacity='.45'/>`;for(var a=0;a<10;a++)s+=`<line x1='${x}' y1='152' x2='${x}' y2='121' stroke='${c}' stroke-opacity='.55' transform='rotate(${a*36} ${x} 152)'/>`;return s+`<circle cx='${x}' cy='152' r='5' fill='${c}'/>`;}
+function sc(t,i){var F=`url(#f${i})`,g=['#3df5d0','#2bd9a8','#4aa8ff'][t],car,ex='';
+var defs=`<defs><filter id='f${i}' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter><linearGradient id='d${i}' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${t==2?'#1a3566':'#1b3a35'}'/><stop offset='.55' stop-color='${t==2?'#07101f':'#07130f'}'/><stop offset='1' stop-color='#010305'/></linearGradient><linearGradient id='l${i}' x1='0' x2='1'><stop offset='0' stop-color='${g}' stop-opacity='0'/><stop offset='.5' stop-color='${g}'/><stop offset='1' stop-color='${g}' stop-opacity='0'/></linearGradient></defs>`;
+if(t==0){car=`<g filter='${F}' fill='none' stroke='${g}' stroke-width='2'><path d='${BODY}'/><path d='${WIN}'/>${whl(165,g)}${whl(435,g)}<rect x='228' y='118' width='150' height='40' rx='6' stroke-width='3'/><path d='M262 124l-16 18h12l-6 14 20-20h-12z' fill='${g}' stroke='none'/>${[0,1,2,3].map(n=>`<rect x='${290+n*20}' y='126' width='14' height='26' fill='${g}' stroke='none'/>`).join('')}</g><path d='M62 130L90 124V134L60 140Z' fill='#ff2d3d' filter='${F}'/>`;}
+else if(t==1){car=`<g transform='translate(600 0) scale(-1 1)'><path d='${BODY}' fill='url(#d${i})' stroke='${g}' stroke-opacity='.35'/><path d='${WIN}' fill='#0d2d27' stroke='${g}' stroke-opacity='.5'/><path d='${TOP}' fill='none' stroke='${g}' stroke-width='1.6' filter='${F}'/>${whl(165,g)}${whl(435,g)}<path d='M520 128L548 134L545 140L514 136Z' fill='#8ff0ff' filter='${F}'/></g>`;ex=`<g transform='translate(600 40)' filter='${F}'><rect width='72' height='156' rx='12' fill='#04110e' stroke='${g}' stroke-width='2'/><rect x='10' y='14' width='52' height='46' rx='4' fill='#0b2a24' stroke='${g}' stroke-opacity='.6'/><path d='M38 20l-12 20h9l-4 14 14-20h-9z' fill='${g}'/><rect x='10' y='72' width='52' height='6' rx='3' fill='${g}' opacity='.5'/></g><path d='M600 160C580 200 562 150 542 140' stroke='${g}' stroke-width='3' fill='none' filter='${F}'/>`;}
+else{car=`<path d='${BODY}' fill='url(#d${i})' stroke='${g}' stroke-opacity='.45'/><path d='${WIN}' fill='#0a1830' stroke='${g}' stroke-opacity='.5'/><path d='${TOP}' fill='none' stroke='${g}' stroke-opacity='.8' filter='${F}'/>${whl(165,g,1)}${whl(435,g)}<path d='M64 126C80 118 120 118 140 122' stroke='#ff2d3d' stroke-width='5' fill='none' filter='${F}'/><ellipse cx='70' cy='128' rx='40' ry='16' fill='#ff2d3d' opacity='.25' filter='${F}'/><path d='M200 112h22l-3 8h-17z' fill='#ff4d6d' filter='${F}'/>`+Array.from({length:30},(_,n)=>`<circle cx='${90+n*47%420}' cy='${96+n*29%62}' r='${.7+n%3*.3}' fill='${n%3?'#ff4d6d':'#4aa8ff'}' opacity='.7'/>`).join('');ex=`<path d='M210 120C190 170 160 205 90 206S20 212 0 216' stroke='#05080c' stroke-width='5' fill='none'/><path d='M210 120C190 170 160 205 90 206S20 212 0 216' stroke='#4aa8ff' stroke-opacity='.5' fill='none'/>`;}
+return `<svg viewBox='0 0 700 300'>${defs}<rect x='20' y='196' width='660' height='2' fill='url(#l${i})' filter='${F}'/><g transform='translate(0 392) scale(1 -1)' opacity='.14'>${car}</g>${car}${ex}</svg>`;}
+CARS=[['','','#3df5d0',sc(0,1)],['','','#2bd9a8',sc(1,2)],['','','#3a7bff',sc(2,3)]];REVIEWS=[];
+var MAPS='https://www.google.com/maps/search/?api=1&query=Leeds+Hybrid+Centre+Unit+2+Rydall+Place+Shafton+Lane+Holbeck+Leeds+LS11+9LB';
+var XP=[['Hybrid & EV Battery','Pack testing, reconditioning and repair for hybrid and electric batteries.'],['ABS Systems','Wheel-speed sensors, modules and brake electronics.'],['All Electrical','Wiring faults, control modules and the electrics that tie it all together.'],['Full Diagnostics','Deep scans that find the real fault the first time.'],['Battery Health Reports','A clear written picture of your battery\u2019s true condition.']];
+function xw(x){var s=`<g><circle cx='${x}' cy='152' r='45' fill='#02070b'/><circle cx='${x}' cy='152' r='37' fill='#05090d' stroke='#7ff5c8' stroke-width='1.8'/><g class='xsp' data-x='${x}'>`;for(var a=0;a<10;a++)s+=`<line x1='${x}' y1='152' x2='${x}' y2='121' stroke='#7ff5c8' stroke-opacity='.6' transform='rotate(${a*36} ${x} 152)'/>`;return s+`<circle cx='${x}' cy='152' r='5' fill='#7ff5c8'/></g></g>`;}
+var xp=[`<g id='xp0' style='opacity:0' filter='url(#xf)'><rect x='222' y='128' width='166' height='30' rx='4' fill='none' stroke='#7ff5c8' stroke-width='1.6'/>${[0,1,2,3,4,5,6,7].map(n=>`<rect x='${228+n*20}' y='133' width='15' height='20' fill='#7ff5c8'><animate attributeName='opacity' values='1;.25;1' dur='1.4s' begin='${n*.15}s' repeatCount='indefinite'/></rect>`).join('')}</g>`,
+`<g id='xp1' style='opacity:0' filter='url(#xf)'>${[165,435].map(x=>`<circle cx='${x}' cy='152' fill='none' stroke='#ffd166' stroke-width='2'><animate attributeName='r' values='47;64;47' dur='1.6s' repeatCount='indefinite'/><animate attributeName='opacity' values='1;.1;1' dur='1.6s' repeatCount='indefinite'/></circle>`).join('')}<rect x='430' y='100' width='10' height='10' fill='#ffd166'/></g>`,
+`<g id='xp2' style='opacity:0' filter='url(#xf)'><path d='M78 134C150 124 250 124 300 122S470 128 530 132' fill='none' stroke='#4aa8ff' stroke-width='2.6' stroke-dasharray='8 6'><animate attributeName='stroke-dashoffset' from='0' to='-28' dur='.8s' repeatCount='indefinite'/></path><circle cx='300' cy='122' r='4' fill='#4aa8ff'/><circle cx='78' cy='134' r='4' fill='#4aa8ff'/><circle cx='530' cy='132' r='4' fill='#4aa8ff'/></g>`,
+`<g id='xp3' style='opacity:0' filter='url(#xf)'><rect x='372' y='92' width='30' height='20' rx='3' fill='#14082a' stroke='#c08bff' stroke-width='1.6'/><rect x='372' y='92' width='30' height='2' fill='#c08bff'><animate attributeName='y' values='92;110;92' dur='1.2s' repeatCount='indefinite'/></rect><path d='M368 97h4M368 107h4M402 97h4M402 107h4' stroke='#c08bff'/></g>`,
+`<g id='xp4' style='opacity:0' filter='url(#xf)'><rect x='215' y='4' width='170' height='48' rx='6' fill='#06231b' stroke='#7ff5c8' stroke-width='1.6'/>${[0,1,2,3,4].map(m=>{var a=10+m*6,b=36-m*4;return `<rect x='${230+m*28}' y='${48-a}' width='16' height='${a}' fill='#7ff5c8'><animate attributeName='height' values='${a};${b};${a}' dur='1.8s' repeatCount='indefinite'/><animate attributeName='y' values='${48-a};${48-b};${48-a}' dur='1.8s' repeatCount='indefinite'/></rect>`;}).join('')}</g>`];
+if(document.getElementById('xs'))H('xs',`<svg viewBox='0 0 1000 420'><defs><linearGradient id='xb' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#24493f'/><stop offset='.6' stop-color='#08150f'/><stop offset='1' stop-color='#010504'/></linearGradient><filter id='xf' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='3' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><rect x='0' y='353' width='1000' height='2' fill='#7ff5c8' opacity='.5' filter='url(#xf)'/><g id='xcar' transform='translate(-1100 0)'><g transform='translate(100 40) scale(1.6)'><path id='xbody' d='${BODY}' fill='url(#xb)' stroke='#7ff5c8' stroke-opacity='.8'/><path d='${WIN}' fill='#0d2d27' stroke='#7ff5c8' stroke-opacity='.5'/><path d='M520 128L548 134L545 140L514 136Z' fill='#e8ffff' filter='url(#xf)'/><path d='M58 128h10v8H58z' fill='#ff2d3d' filter='url(#xf)'/>${xw(165)}${xw(435)}${xp.join('')}</g></g></svg>`);
+function renderCv2(t){var w=innerWidth,h=innerHeight,p=prog.p,s=Math.min(w*.8/500,h*.42/150),cw=500*s,gy=h*.52,dr=seg(p,0,.3),xo=-cw*1.1*(1-dr),tx=w/2-cw/2-55*s+xo,ty=gy-197*s,M='rgb('+MINT+')';
+cx.clearRect(0,0,w,h);cx.lineWidth=1;
+for(var i=0;i<14;i++){var z=((i+p*10)%14)/14,y=gy+Math.pow(z,2.2)*(h-gy);cx.strokeStyle='rgba('+MINT+','+(.05+z*.3)+')';cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke();}
+cx.fillStyle='rgba('+MINT+',.5)';for(var k=0;k<24;k++)cx.fillRect(((k*w/12-p*w*6)%w+w)%w,gy+4,50*(1-dr)+8,1.5);
+cx.save();cx.translate(tx,ty);cx.scale(s,s);cx.shadowColor=M;cx.shadowBlur=16;
+var g=cx.createLinearGradient(0,60,0,160);g.addColorStop(0,'#24493f');g.addColorStop(1,'#050d0b');cx.fillStyle=g;cx.strokeStyle=M;cx.lineWidth=2/s;
+var B=new Path2D(BODY);cx.globalAlpha=1-.55*seg(p,.15,.3);cx.fill(B);cx.globalAlpha=1;cx.stroke(B);cx.stroke(new Path2D(WIN));
+[165,435].forEach(function(x){cx.beginPath();cx.arc(x,152,45,0,6.28);cx.fillStyle='#02070b';cx.fill();cx.beginPath();cx.arc(x,152,37,0,6.28);cx.stroke();cx.save();cx.translate(x,152);cx.rotate(xo/45);for(var a=0;a<10;a++){cx.rotate(.6283);cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-31);cx.stroke();}cx.restore();});
+var bat=seg(p,.15,.4);cx.fillStyle=M;for(var n=0;n<8;n++){cx.globalAlpha=bat*(.5+.5*Math.sin(t/220+n));cx.fillRect(228+n*20,133,15,20);}
+cx.globalAlpha=1;var ab=seg(p,.42,.62);if(ab>0){cx.strokeStyle='#ffd166';[165,435].forEach(function(x){cx.globalAlpha=ab*.8;cx.beginPath();cx.arc(x,152,50+10*Math.sin(t/250),0,6.28);cx.stroke();});}
+var el=seg(p,.5,.7);if(el>0){cx.globalAlpha=el;cx.strokeStyle='#4aa8ff';cx.setLineDash([8,6]);cx.lineDashOffset=-t/40;cx.stroke(new Path2D('M78 134C150 124 250 124 300 122S470 128 530 132'));cx.setLineDash([]);cx.strokeStyle='#c08bff';cx.strokeRect(372,92,30,20);}
+var rp=seg(p,.72,.92);if(rp>0){cx.globalAlpha=rp;cx.strokeStyle=M;cx.strokeRect(215,4,170,48);cx.fillStyle=M;for(var m=0;m<6;m++){var hg=10+26*rp*(.5+.5*Math.sin(m*1.7+t/500));cx.fillRect(228+m*24,48-hg,14,hg);}}
+cx.globalAlpha=1;cx.fillStyle='#ff2d3d';cx.fillRect(58,128,10,8);cx.fillStyle='#e8ffff';cx.beginPath();cx.moveTo(522,128);cx.lineTo(548,134);cx.lineTo(545,140);cx.lineTo(514,136);cx.fill();cx.restore();}
+H("mq",("<span>HYBRID</span><span>EV REPAIR</span><span>DIAGNOSTICS</span><span>ABS</span><span>BATTERY HEALTH</span>").repeat(4));
+H("sv",SV.map(function(s){return '<div class="card"><svg viewBox="0 0 24 24"><path d="'+s[2]+'"/></svg><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';}).join(""));
+H("hw",'<div style="flex:none;width:min(40vw,420px)"><div class="eyebrow" style="text-align:left">THE FLEET WE SERVE</div><h2 style="font-size:clamp(2rem,5vw,4rem);font-weight:900;text-transform:uppercase;line-height:1">Modern cars.<br><span style="color:var(--mint)">Modern care.</span></h2></div>'+
+CARS.map(function(c,i){var N=[['ELECTRIC SALOON','Fastback EV · battery health checks and repair'],['HYBRID HATCHBACK','Full hybrid · hybrid battery and diagnostics'],['ELECTRIC SUV','Long-range EV · ABS and electrical systems']][i];return '<div class="car" style="--c:'+c[2]+'"><div class="aura" style="background:'+c[2]+'"></div>'+c[3]+'<img class="ph" src="cars/'+['electric-saloon','hybrid-hatchback','electric-suv'][i]+'.png" alt="'+N[0]+'" loading="lazy" onload="this.style.display=\'block\';this.previousElementSibling.style.display=\'none\'" onerror="this.remove()"><div class="fl"></div><h3>'+N[0]+'</h3><p>'+N[1]+'</p></div>';}).join(""));
+H("pt",PARTS.map(function(p){return '<div class="part"><svg viewBox="0 0 120 120"><path d="'+p[1]+'"/></svg><h4>'+p[0].toUpperCase()+'</h4></div>';}).join(""));
+H("rv",REVIEWS.map(function(r){return '<div class="rv"><div class="st">★★★★★</div><p>'+r[0]+'</p><small>'+r[1]+'</small></div>';}).join(""));
+if(!REVIEWS.length){H("rv",'<div class="glass" style="grid-column:1/-1;margin:0 auto"><h2 style="font-size:clamp(1.4rem,4vw,2.2rem)">Read our reviews on Google</h2><p style="margin-top:14px">See what customers say about Leeds Hybrid Centre, and leave your own review after your visit.</p><a class="call" target="_blank" rel="noopener" href="'+MAPS+'">VIEW ON GOOGLE</a></div>');}
+document.querySelectorAll(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px");});});
+
+/* ---------- Background: fixed particles + grid, parallaxed by scroll ---------- */
+var bg=document.getElementById("bg"),bx=bg.getContext("2d"),BW,BH,pts=[],sy=0;
+function sizeBg(){var d=Math.min(devicePixelRatio||1,2);BW=bg.width=innerWidth*d;BH=bg.height=innerHeight*d;bx.setTransform(d,0,0,d,0,0);pts=[];for(var i=0;i<(innerWidth<700?45:90);i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:Math.random()*.8+.2,s:Math.random()*6.28});}
+function drawBg(t){var w=innerWidth,h=innerHeight;bx.clearRect(0,0,w,h);
+  var g=bx.createRadialGradient(w*.8,h*(.2+sy*.0001%1),0,w*.8,h*.3,w*.7);g.addColorStop(0,"rgba(30,90,110,.35)");g.addColorStop(1,"transparent");bx.fillStyle=g;bx.fillRect(0,0,w,h);
+  bx.strokeStyle="rgba("+MINT+",.06)";bx.lineWidth=1;var gs=70,off=(sy*.15)%gs;
+  for(var y=-gs+off;y<h;y+=gs){bx.beginPath();bx.moveTo(0,y);bx.lineTo(w,y);bx.stroke();}
+  for(var x=0;x<w;x+=gs){bx.beginPath();bx.moveTo(x,0);bx.lineTo(x,h);bx.stroke();}
+  for(var i=0;i<pts.length;i++){var p=pts[i],yy=((p.y-sy*p.z*.35)%h+h)%h,xx=p.x+Math.sin(t/1500+p.s)*14;
+    bx.fillStyle="rgba("+MINT+","+(.25+.4*p.z)+")";bx.beginPath();bx.arc(xx,yy,p.z*1.8,0,6.28);bx.fill();}
+}
+/* ---------- Scroll sequence canvas (procedural; swap for frames when enabled) ---------- */
+var cv=document.getElementById("cv"),cx=null,CW,CH,prog={p:0},GL=null;
+var carP=new Path2D("M10 98C10 86 30 82 64 78L112 54C140 40 190 36 236 40C280 44 312 58 334 76C362 80 380 84 382 98V104H10Z");
+function sizeCv(){if(GL){GL.resize();return;}var d=Math.min(devicePixelRatio||1,2);CW=cv.width=innerWidth*d;CH=cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);}
+function ease(x){return x<0?0:x>1?1:x*x*(3-2*x);}
+function seg(p,a,b){return ease((p-a)/(b-a));}
+function renderCv(t){
+  var w=innerWidth,h=innerHeight,p=prog.p;
+  cx.clearRect(0,0,w,h);
+  if(FRAMES.enabled&&imgs.length){var im=imgs[Math.min(FRAMES.count-1,Math.round(p*(FRAMES.count-1)))];if(im&&im.complete){var s=Math.max(w/im.width,h/im.height);cx.drawImage(im,(w-im.width*s)/2,(h-im.height*s)/2,im.width*s,im.height*s);}return;}
+  var cxm=w/2,hor=h*.62;
+  /* perspective floor */
+  cx.lineWidth=1;
+  for(var i=0;i<14;i++){var z=((i+p*10)%14)/14,y=hor+Math.pow(z,2.2)*(h-hor);cx.strokeStyle="rgba("+MINT+","+(.05+z*.3)+")";cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke();}
+  for(var k=-12;k<=12;k++){cx.strokeStyle="rgba("+MINT+",.14)";cx.beginPath();cx.moveTo(cxm+k*18,hor);cx.lineTo(cxm+k*w*.12,h);cx.stroke();}
+  /* energy rings */
+  var sc=Math.min(w/460,h/260)*(1.05+p*.35),carW=400*sc,x0=cxm-carW/2,y0=hor-110*sc;
+  var glow=cx.createRadialGradient(cxm,y0+60*sc,0,cxm,y0+60*sc,carW*.8);glow.addColorStop(0,"rgba("+MINT+","+(.12+.18*seg(p,.3,.6))+")");glow.addColorStop(1,"transparent");cx.fillStyle=glow;cx.fillRect(0,0,w,h);
+  cx.save();cx.translate(x0,y0);cx.scale(sc,sc);
+  /* wireframe car draws in */
+  var d=seg(p,0,.28);cx.lineWidth=2.2/sc*1.1;cx.strokeStyle="rgb("+MINT+")";cx.shadowColor="rgb("+MINT+")";cx.shadowBlur=18;
+  cx.setLineDash([1100,1100]);cx.lineDashOffset=1100*(1-d);cx.stroke(carP);cx.setLineDash([]);
+  cx.fillStyle="rgba("+MINT+","+.05*seg(p,.2,.4)+")";cx.fill(carP);
+  [96,302].forEach(function(wx){cx.beginPath();cx.arc(wx,102,20*seg(p,.1,.3),0,6.28);cx.stroke();cx.save();cx.translate(wx,102);cx.rotate(p*18);for(var a=0;a<5;a++){cx.rotate(1.2566);cx.beginPath();cx.moveTo(0,0);cx.lineTo(14*seg(p,.15,.35),0);cx.stroke();}cx.restore();});
+  /* battery cells assemble in floor of car */
+  var cells=seg(p,.28,.55);cx.shadowBlur=10;
+  for(var r=0;r<2;r++)for(var c=0;c<12;c++){var f=Math.max(0,Math.min(1,cells*14-c)),yy=88+r*8+(1-f)*-60;cx.globalAlpha=f;cx.fillStyle=(c/12<seg(p,.4,.7))?"rgb("+MINT+")":"rgba("+MINT+",.25)";cx.fillRect(120+c*14,yy,11,6);}
+  cx.globalAlpha=1;cx.restore();
+  /* bolt */
+  var b=seg(p,.5,.7);if(b>0){cx.save();cx.globalAlpha=b;cx.shadowColor="rgb("+MINT+")";cx.shadowBlur=30;cx.fillStyle="rgb("+MINT+")";var bx0=cxm,by0=y0-50*sc,bs=sc*.9+Math.sin(t/200)*.04;cx.translate(bx0,by0);cx.scale(bs,bs);cx.beginPath();cx.moveTo(8,-40);cx.lineTo(-14,6);cx.lineTo(-2,6);cx.lineTo(-8,40);cx.lineTo(14,-8);cx.lineTo(2,-8);cx.closePath();cx.fill();cx.restore();}
+  /* particle wave (phase 3) */
+  var wv=seg(p,.65,.9);if(wv>0){cx.fillStyle="rgb("+MINT+")";for(var i2=0;i2<110;i2++){var u=i2/110,px=u*w,py=h*.26+Math.sin(u*10+t/600+p*8)*40*wv+Math.sin(u*23-t/400)*14*wv;cx.globalAlpha=.8*wv;cx.beginPath();cx.arc(px,py,1.8,0,6.28);cx.fill();cx.beginPath();cx.arc(px,h*.26-(py-h*.26)*.6-40,1.2,0,6.28);cx.fill();}cx.globalAlpha=1;}
+}
+
+/* ---------- Three.js scene: procedural EV (no GLB supplied), camera keyframes, idle dust shader ---------- */
+var mx=0,my=0,curCo=null,AT=[0.08, 0.25, 0.42, 0.58, 0.75, 0.92];
+addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+function initGL(){
+ if(!window.THREE)return null;var T=THREE,R;
+ try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:innerWidth>800});}catch(e){return null;}
+ var mob=innerWidth<800,MC=0x7ff5c8,sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.1,80);
+ sc.fog=new T.Fog(0x030a12,10,30);sc.add(new T.AmbientLight(0x7a9a94,.8));
+ var kl=new T.DirectionalLight(0xffffff,1.2);kl.position.set(4,7,5);sc.add(kl);
+ var rl=new T.PointLight(0x4aa8ff,1.4,22);rl.position.set(-5,2,-4);sc.add(rl);
+ var pl=new T.PointLight(MC,0,9);pl.position.set(0,.5,0);sc.add(pl);
+ var car=new T.Group();sc.add(car);
+ var sh=new T.Shape();sh.moveTo(-2.2,.3);sh.lineTo(2.2,.3);sh.lineTo(2.25,.65);sh.lineTo(2,.85);sh.lineTo(1.2,.95);sh.lineTo(.65,1.36);sh.lineTo(-.9,1.4);sh.lineTo(-1.7,1);sh.lineTo(-2.2,.95);sh.lineTo(-2.25,.65);sh.closePath();
+ var bg=new T.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:4,curveSegments:12});bg.translate(0,0,-.75);
+ var bm=new T.MeshStandardMaterial({color:0x0c1d19,metalness:.85,roughness:.28,transparent:true,depthWrite:false});
+ var body=new T.Mesh(bg,bm),em=new T.LineBasicMaterial({color:MC,transparent:true,opacity:.55});
+ body.add(new T.LineSegments(new T.EdgesGeometry(bg,25),em));car.add(body);
+ var gs=new T.Shape();gs.moveTo(-1.55,1);gs.lineTo(-.85,1.36);gs.lineTo(.62,1.33);gs.lineTo(1.12,.97);gs.closePath();
+ var gg=new T.ExtrudeGeometry(gs,{depth:1.95,bevelEnabled:false});gg.translate(0,0,-.975);
+ var gm=new T.MeshStandardMaterial({color:0x04090c,metalness:1,roughness:.05,transparent:true});car.add(new T.Mesh(gg,gm));
+ var lm=new T.MeshBasicMaterial({color:0xe8ffff}),tm=new T.MeshBasicMaterial({color:0xff2d3d});
+ [-.55,.55].forEach(function(z){var h=new T.Mesh(new T.BoxGeometry(.08,.07,.4),lm);h.position.set(2.3,.68,z);car.add(h);});
+ var tl=new T.Mesh(new T.BoxGeometry(.06,.06,1.5),tm);tl.position.set(-2.38,.8,0);car.add(tl);
+ var wheels=[];[[1.4,.85],[1.4,-.85],[-1.4,.85],[-1.4,-.85]].forEach(function(q){var g=new T.Group(),t=new T.Mesh(new T.CylinderGeometry(.42,.42,.3,32),new T.MeshStandardMaterial({color:0x05080a,roughness:.9}));t.rotation.x=Math.PI/2;g.add(t);
+  var r=new T.Mesh(new T.TorusGeometry(.3,.03,8,32),new T.MeshBasicMaterial({color:MC}));r.position.z=.16*Math.sign(q[1]);g.add(r);
+  for(var i=0;i<5;i++){var sp=new T.Mesh(new T.BoxGeometry(.56,.04,.03),new T.MeshStandardMaterial({color:0xaab5bb,metalness:.9,roughness:.3}));sp.rotation.z=i*Math.PI/5;sp.position.z=.15*Math.sign(q[1]);g.add(sp);}
+  g.position.set(q[0],.42,q[1]);car.add(g);wheels.push(g);});
+ var bat=new T.Group(),cm=new T.MeshStandardMaterial({color:0x06231b,emissive:MC,emissiveIntensity:.9}),cells=[];
+ var plate=new T.Mesh(new T.BoxGeometry(3.7,.05,1.4),new T.MeshStandardMaterial({color:0x0a1418,metalness:.9,roughness:.3}));plate.position.y=.36;bat.add(plate);
+ for(var r=0;r<2;r++)for(var c=0;c<12;c++){var m=new T.Mesh(new T.BoxGeometry(.24,.12,.55),cm);m.position.set(-1.65+c*.3,.45,(r?.33:-.33));bat.add(m);cells.push(m);}
+ [1.4,-1.4].forEach(function(x){var mo=new T.Mesh(new T.CylinderGeometry(.16,.16,1.1,20),new T.MeshStandardMaterial({color:0x1b2a30,metalness:.9,roughness:.3}));mo.rotation.x=Math.PI/2;mo.position.set(x,.42,0);bat.add(mo);});
+ car.add(bat);
+ var aero=new T.Group(),am=new T.MeshBasicMaterial({color:MC,transparent:true,opacity:0});
+ [[.55,.05,1.8,-2.25,1.12,0,0],[.5,.04,2,2.4,.3,0,0],[.7,.04,1.5,-2.1,.3,0,.3]].forEach(function(a){var m=new T.Mesh(new T.BoxGeometry(a[0],a[1],a[2]),am);m.position.set(a[3],a[4],a[5]);m.rotation.z=a[6];aero.add(m);});
+ [-.7,.7].forEach(function(z){var m=new T.Mesh(new T.BoxGeometry(.05,.3,.05),am);m.position.set(-2.1,.97,z);aero.add(m);});
+ car.add(aero);
+
+ var lb=new T.Mesh(new T.BoxGeometry(.04,.035,1.6),lm);lb.position.set(2.3,.74,0);car.add(lb);
+ var hm=new T.MeshStandardMaterial({color:0x2a1a06,emissive:0xffc15a,emissiveIntensity:.3}),hyb=new T.Group();
+ for(var i=0;i<4;i++){var m=new T.Mesh(new T.BoxGeometry(.28,.42,1.1),hm);m.position.set(-1.75+i*.33,.62,0);hyb.add(m);}car.add(hyb);
+ var abm=new T.MeshStandardMaterial({color:0x0a1a2a,emissive:0x4aa8ff,emissiveIntensity:.3}),abr=[];
+ [[1.4,.85],[1.4,-.85],[-1.4,.85],[-1.4,-.85]].forEach(function(q){var sg=Math.sign(q[1]),c=new T.Mesh(new T.BoxGeometry(.22,.16,.1),abm);c.position.set(q[0]-.1,.7,q[1]+sg*.03);car.add(c);var rg=new T.Mesh(new T.RingGeometry(.46,.49,40),new T.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:0,side:2}));rg.position.set(q[0],.42,q[1]+sg*.2);car.add(rg);abr.push(rg);});
+ var cu=[1,-1].map(function(k){return new T.CatmullRomCurve3([[2.1,.55,0],[1.4,.9,.5],[.6,.6,.6],[-.2,.5,.55],[-1,.55,.5],[-2,.6,.3]].map(function(a){return new T.Vector3(a[0],a[1],a[2]*k);}));}),hmat=new T.MeshBasicMaterial({color:0xc08bff,transparent:true,opacity:.2}),pu=[];
+ cu.forEach(function(c){car.add(new T.Mesh(new T.TubeGeometry(c,60,.025,6),hmat));});
+ for(var i=0;i<8;i++){var m=new T.Mesh(new T.SphereGeometry(.06,8,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));car.add(m);pu.push(m);}
+ var scn=new T.Mesh(new T.PlaneGeometry(2.4,1.6),new T.MeshBasicMaterial({color:MC,transparent:true,opacity:0,side:2,depthWrite:false,blending:T.AdditiveBlending}));scn.rotation.y=Math.PI/2;scn.position.y=.8;car.add(scn);
+ var hud=document.createElement("div");hud.className="hud";hud.innerHTML="<i></i><span></span>";cv.parentNode.appendChild(hud);var hsp=hud.lastChild,hk=-1,v3=new T.Vector3(),
+ ANC=[[-1.3,.9,0,"HYBRID BATTERY"],[0,.5,0,"EV BATTERY PACK"],[1.4,.7,.9,"ABS · WHEEL SENSORS"],[0,.8,.55,"ELECTRICAL HARNESS"],[0,1.1,0,"FULL DIAGNOSTICS"],[0,.5,0,"BATTERY HEALTH REPORT"]];
+ var gr=new T.GridHelper(70,70,MC,0x12332c);gr.material.transparent=true;gr.material.opacity=.28;sc.add(gr);
+ var ring=new T.Mesh(new T.RingGeometry(3,3.04,96),new T.MeshBasicMaterial({color:MC,transparent:true,opacity:.5,side:2}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;sc.add(ring);
+ var N=mob?350:900,pos=new Float32Array(N*3),sd=new Float32Array(N);for(var i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*26;pos[i*3+1]=Math.random()*9;pos[i*3+2]=(Math.random()-.5)*26;sd[i]=Math.random();}
+ var pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pos,3));pg.setAttribute("sd",new T.BufferAttribute(sd,1));
+ var dm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uT:{value:0},uS:{value:0},uPx:{value:1}},
+  vertexShader:"uniform float uT,uS,uPx;attribute float sd;varying float vA;varying float vW;void main(){vec3 p=position;p.x+=sin(uT*.2+sd*40.)*1.2+uT*.35*(.3+sd);p.x=mod(p.x+13.,26.)-13.;p.y=mod(p.y-uT*.12*(.4+sd)+uS*.004*sd,9.);p.z+=cos(uT*.15+sd*30.)*.8;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(2.+sd*5.)*uPx*(9./-mv.z);vA=.25+.5*sd;vW=step(.7,sd);}",
+  fragmentShader:"varying float vA;varying float vW;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=smoothstep(.5,0.,d)*vA;gl_FragColor=vec4(mix(vec3(.5,.96,.78),vec3(1.,.78,.45),vW),a);}"});
+ sc.add(new T.Points(pg,dm));
+ var K=[[0,2.2,9.5,2.6,.7,0],[.08,2.6,6,1.6,.7,-.8],[.25,1.57,5.5,6,.3,0],[.42,1.25,3.6,.9,.45,1.4],[.58,.2,6.5,2.2,.8,0],[.75,1.57,7,1.2,.8,0],[.92,2.2,5.2,2.2,.6,0],[1,2.9,9,2.6,.7,0]];
+ return{resize:function(){R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:2));dm.uniforms.uPx.value=R.getPixelRatio();R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();},
+ render:function(t){var p=prog.p,i=0;while(i<K.length-2&&p>K[i+1][0])i++;var u=ease((p-K[i][0])/(K[i+1][0]-K[i][0])),v=K[i].map(function(x,j){return x+(K[i+1][j]-x)*u;});
+  var w=AT.map(function(a){return ease(Math.max(0,1-Math.abs(p-a)/.09));});
+  var a=v[1]+Math.sin(t/5000)*.05+mx*.25+(p<.02?t/20000:0),f=cam.aspect<1?1+(1-cam.aspect)*.9:1;
+  cam.position.set(v[5]+Math.cos(a)*v[2]*f,v[3]+my*.3,Math.sin(a)*v[2]*f);cam.lookAt(v[5],v[4],0);cam.updateMatrixWorld();
+  var gh=1-.25*seg(p,.03,.1)+.25*seg(p,.94,1);bm.opacity=Math.min(1,gh);gm.opacity=Math.min(1,gh);em.opacity=.45+.35*seg(p,.03,.1);
+  var cb=seg(p,.16,.3);cells.forEach(function(m,k){var f2=Math.max(0,Math.min(1,cb*14-k%12));m.scale.y=Math.max(.001,f2);m.position.y=.45+(1-f2)*.8;});
+  cm.emissiveIntensity=.25+1.2*w[1]*(.75+.25*Math.sin(t/300));bat.visible=cb>.01;hm.emissiveIntensity=.25+1.4*w[0];hyb.visible=p>.03;
+  abm.emissiveIntensity=.2+1.6*w[2];var ph=(t/900)%1;abr.forEach(function(r){r.scale.setScalar(1+ph*.5);r.material.opacity=(1-ph)*w[2]*.9;});
+  hmat.opacity=.15+.75*w[3];pu.forEach(function(m,k){m.position.copy(cu[k%2].getPoint((t/2500+k/8)%1));m.material.opacity=w[3];});
+  scn.material.opacity=.35*w[4];scn.position.x=Math.sin(t/900)*2.4;
+  var ae=seg(p,.9,.98);aero.visible=ae>.01;aero.scale.setScalar(.7+.3*ae);am.opacity=ae;
+  wheels.forEach(function(q){q.rotation.z=-p*40-t/2500;});car.position.y=Math.sin(t/1200)*.015;
+  pl.intensity=2.4*seg(p,.1,.35)*(.75+.25*Math.sin(t/350));ring.scale.setScalar(1+.04*Math.sin(t/700));
+  var k=0;w.forEach(function(x,j){if(x>w[k])k=j;});
+  if(w[k]>.05){if(k!==hk){hk=k;hsp.textContent=ANC[k][3];}v3.set(ANC[k][0],ANC[k][1],ANC[k][2]).project(cam);var hx=Math.min((v3.x*.5+.5)*innerWidth,innerWidth-hsp.offsetWidth-70),hy=Math.max((-v3.y*.5+.5)*innerHeight,90);hud.style.transform="translate("+hx+"px,"+hy+"px)";hud.style.opacity=w[k];}else hud.style.opacity=0;
+  dm.uniforms.uT.value=t/1000;dm.uniforms.uS.value=sy;R.render(sc,cam);}};
+}
+/* ---------- Lenis smooth scroll, synced to ScrollTrigger ---------- */
+var lenis=null;
+if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);}
+/* ---------- Sound (synthesised, off until the visitor opts in) ---------- */
+var AC=null,hum=null,hg=null,sb=document.getElementById("snd");
+function tone(f,d,ty,vol){if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(vol||.07,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}
+function ping(i){tone(330*Math.pow(1.5,i),.5,"sine",.08);setTimeout(function(){tone(660*Math.pow(1.5,i),.35,"triangle",.04);},90);}
+sb.addEventListener("click",function(){
+ if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();hum=AC.createOscillator();hg=AC.createGain();hum.type="sawtooth";hum.frequency.value=60;hg.gain.value=0;var lp=AC.createBiquadFilter();lp.frequency.value=400;hum.connect(lp);lp.connect(hg);hg.connect(AC.destination);hum.start();}
+ var on=sb.classList.toggle("on");sb.textContent=on?"SOUND ON":"SOUND OFF";sb.setAttribute("aria-pressed",on);
+ if(on){AC.resume();tone(520,.3,"sine",.08);}else hg.gain.value=0;});
+if(lenis)lenis.on("scroll",function(e){if(hg&&sb.classList.contains("on")){var v=Math.min(1,Math.abs(e.velocity)/30);hg.gain.setTargetAtTime(v*.05,AC.currentTime,.1);hum.frequency.setTargetAtTime(55+v*140,AC.currentTime,.1);}});
+/* ---------- Modals ---------- */
+var md=document.getElementById("md");
+function openM(k,t,ix){document.getElementById("mk").textContent=k;document.getElementById("mt").textContent=t;
+ document.getElementById("mbd").innerHTML=ix.map(function(i){return '<div class="it"><b>'+SV[i][0]+'</b><span>'+SV[i][1]+'</span></div>';}).join("");
+ md.classList.add("open");if(lenis)lenis.stop();tone(780,.2,"triangle",.05);md.querySelector(".x").focus();}
+function closeM(){md.classList.remove("open");if(lenis)lenis.start();}
+md.addEventListener("click",function(e){if(e.target===md||e.target.classList.contains("x"))closeM();});
+addEventListener("keydown",function(e){if(e.key==="Escape")closeM();});
+var CH_M=[[[0],"HYBRID BATTERY"],[[1],"EV BATTERY"],[[2],"ABS SYSTEMS"],[[3],"ALL ELECTRICAL"],[[4],"FULL DIAGNOSTICS"],[[5],"BATTERY HEALTH"]];
+document.querySelectorAll(".co").forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="sp";b.textContent="VIEW SPECS";b.addEventListener("click",function(){openM("0"+(i+1)+" — "+CH_M[i][1],c.querySelector("h3").textContent,CH_M[i][0]);});c.appendChild(b);});
+document.querySelectorAll(".card").forEach(function(c,i){c.addEventListener("click",function(){openM("SERVICE",SV[i][0],[i]);});});
+/* ---------- Boot ---------- */
+GL=initGL();if(!GL)cx=cv.getContext("2d");
+sizeBg();sizeCv();
+addEventListener("resize",function(){sizeBg();sizeCv();ScrollTrigger.refresh();});
+gsap.ticker.add(function(t){drawBg(performance.now());GL?GL.render(performance.now()):renderCv(performance.now());});
+ScrollTrigger.create({onUpdate:function(s){sy=scrollY;}});
+addEventListener("scroll",function(){sy=scrollY;},{passive:true});
+
+preload(function(){
+  document.getElementById("loader").style.opacity=0;setTimeout(function(){document.getElementById("loader").style.display="none";},800);
+  gsap.to("h1 span i",{y:0,duration:1.2,stagger:.15,ease:"power4.out"});
+  gsap.from(".eyebrow,.sub",{opacity:0,y:20,duration:1,delay:.5,stagger:.2});
+  var cos=[].slice.call(document.querySelectorAll(".co")),pg=document.getElementById("pg");
+  ScrollTrigger.create({trigger:"#seq",start:"top top",end:"bottom bottom",scrub:true,onUpdate:function(s){
+    gsap.to(prog,{p:s.progress,duration:.4,overwrite:true});
+    pg.style.height=s.progress*100+"%";
+    cos.forEach(function(c){var a=parseFloat(c.dataset.at),v=1-Math.min(1,Math.abs(s.progress-a)/.075);v=Math.max(0,Math.min(1,v*1.6));c.style.opacity=v;c.style.transform="translateY("+(1-v)*30+"px)";c.style.pointerEvents=v>.5?"auto":"none";if(v>.6&&c!==curCo){curCo=c;ping(cos.indexOf(c));}});
+  }});
+  var xc=document.getElementById('xcar'),xsp=[].slice.call(document.querySelectorAll('.xsp')),xps=[0,1,2,3,4].map(function(i){return document.getElementById('xp'+i);}),xb=document.getElementById('xbody'),xcp=document.getElementById('xc'),last=-2;
+if(document.getElementById('xr'))ScrollTrigger.create({trigger:'#xr',start:'top top',end:'bottom bottom',scrub:true,onUpdate:function(s){var p=s.progress,dr=seg(p,0,.2),xo=-1100*(1-dr);xc.setAttribute('transform','translate('+xo+' 0)');xsp.forEach(function(g){g.setAttribute('transform','rotate('+xo/72*57.3+' '+g.dataset.x+' 152)');});xb.setAttribute('fill-opacity',1-.6*seg(p,.2,.3));var a=p<.26?-1:Math.min(4,Math.floor((p-.26)/.14));xps.forEach(function(e,i){e.style.opacity=i==a?1:(i<a?.3:0);});if(a!=last){last=a;xcp.style.opacity=a<0?0:1;if(a>=0){document.getElementById('xn').textContent='0'+(a+1)+' / 05';document.getElementById('xt').textContent=XP[a][0];document.getElementById('xd').textContent=XP[a][1];}}}});
+gsap.from(".hero .scrollhint",{opacity:0,delay:1.4});
+  gsap.to(".hero h1",{scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true},y:-120,opacity:0});
+  gsap.from(".title",{scrollTrigger:{trigger:".title",start:"top 85%"},y:50,opacity:0,duration:1});
+  gsap.utils.toArray(".title").forEach(function(t){gsap.from(t,{scrollTrigger:{trigger:t,start:"top 85%"},y:50,opacity:0,duration:1});});
+  ScrollTrigger.batch(".card,.part,.rv",{start:"top 88%",onEnter:function(el){gsap.fromTo(el,{y:60,opacity:0,scale:.95},{y:0,opacity:1,scale:1,duration:.9,stagger:.12,ease:"power3.out"});}});
+  gsap.set(".card,.part,.rv",{opacity:0});
+  document.querySelectorAll("[data-n]").forEach(function(el){var o={v:0},n=+el.dataset.n;ScrollTrigger.create({trigger:el,start:"top 90%",once:true,onEnter:function(){gsap.to(o,{v:n,duration:2,ease:"power2.out",onUpdate:function(){el.textContent=Math.round(o.v)+(el.dataset.s||"");}});}});});
+  gsap.from("#gl",{scrollTrigger:{trigger:"#gl",start:"top 85%"},opacity:0,y:80,scale:.94,duration:1.3,ease:"power3.out"});
+  gsap.to("#mq",{scrollTrigger:{trigger:".marq",scrub:true},x:-200});
+  var mm=gsap.matchMedia();
+  mm.add("(min-width:1px)",function(){
+    var hw=document.getElementById("hw");
+    gsap.to(hw,{x:function(){return -(hw.scrollWidth-innerWidth);},ease:"none",scrollTrigger:{trigger:"#hs",start:"top top",end:function(){return "+="+(hw.scrollWidth-innerWidth);},pin:true,scrub:.6,invalidateOnRefresh:true}});
+  });
+  mm.add("(max-width:0px)",function(){
+    var hw=document.getElementById("hw");hw.style.cssText="flex-direction:column;width:100%;height:auto;padding:80px 6vw;gap:70px";
+    hw.firstElementChild.style.width="100%";document.querySelectorAll(".car").forEach(function(c){c.style.width="100%";});
+  });
+});
+})();
+</script>
+</body>
+</html>
